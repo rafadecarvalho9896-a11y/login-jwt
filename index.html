@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Tela de login com autenticação JWT real contra a API pública de demonstração DummyJSON. Projeto de portfólio de Rafael Carvalho.">
+  <title>Login com JWT — Rafael Carvalho</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="auth.js" defer></script>
+  <script src="login.js" defer></script>
+</head>
+<body>
+  <main class="pagina-login">
+    <section class="cartao-login">
+      <h1>Entrar</h1>
+      <p class="subtitulo">Autenticação com JWT &middot; API de demonstração DummyJSON</p>
+
+      <div id="erro" class="erro" hidden role="alert"></div>
+
+      <form id="form-login" novalidate>
+        <label>
+          Usuário
+          <input type="text" id="campo-usuario" autocomplete="username" required placeholder="Ex.: emilys">
+        </label>
+        <label>
+          Senha
+          <input type="password" id="campo-senha" autocomplete="current-password" required placeholder="Sua senha">
+        </label>
+        <button type="submit" class="btn btn-primario btn-bloco" id="btn-entrar">Entrar</button>
+      </form>
+
+      <div class="credenciais-demo">
+        <h2>Credenciais de demonstração</h2>
+        <p>Este projeto usa a API pública <strong>DummyJSON</strong> (dados fictícios, só para demonstração). Use a conta de teste:</p>
+        <p class="credencial"><span>Usuário:</span> <code>emilys</code></p>
+        <p class="credencial"><span>Senha:</span> <code>emilyspass</code></p>
+        <button type="button" class="btn btn-secundario" id="btn-preencher">Preencher automaticamente</button>
+      </div>
+
+      <p class="aviso-seguranca">O token JWT é salvo no <code>localStorage</code> apenas para fins de demonstração. Em produção, prefira cookies <code>httpOnly</code> e nunca exponha tokens no JavaScript.</p>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Login com JWT &middot; HTML, CSS e JavaScript puros &middot; API pública DummyJSON</p>
+    <p>Projeto de portfólio de Rafael Carvalho &middot; <a href="https://github.com/rafadecarvalho9896-a11y">github.com/rafadecarvalho9896-a11y</a></p>
+  </footer>
+</body>
+</html>

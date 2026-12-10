@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Área protegida por JWT: perfil do usuário autenticado via DummyJSON. Projeto de portfólio de Rafael Carvalho.">
+  <title>Área protegida — Login com JWT</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Guarda imediata: sem token salvo, nem carrega a área protegida.
+    if (!localStorage.getItem('login-jwt-access-token')) {
+      window.location.replace('index.html');
+    }
+  </script>
+  <script src="auth.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="container topo-interno">
+      <div>
+        <h1>Área protegida</h1>
+        <p class="subtitulo">Você está autenticado com um JWT válido</p>
+      </div>
+      <button type="button" class="btn btn-sair" id="btn-sair">Sair</button>
+    </div>
+  </header>
+
+  <main class="container pagina-dashboard">
+    <div id="erro" class="erro" hidden role="alert"></div>
+
+    <section class="painel perfil" id="perfil" hidden>
+      <img id="foto-usuario" class="foto-usuario" alt="Foto do usuário" hidden>
+      <div class="avatar-iniciais" id="avatar-iniciais" aria-hidden="true">?</div>
+      <div class="perfil-dados">
+        <h2 id="nome-usuario">Carregando...</h2>
+        <p><strong>Usuário:</strong> <span id="usuario-login"></span></p>
+        <p><strong>E-mail:</strong> <span id="email-usuario"></span></p>
+        <p><strong>Gênero:</strong> <span id="genero-usuario"></span></p>
+      </div>
+    </section>
+
+    <section class="painel">
+      <h2>Sessão JWT</h2>
+      <dl class="lista-token">
+        <div><dt>Access token</dt><dd><code id="token-exibido">—</code></dd></div>
+        <div><dt>Expira em</dt><dd id="expiracao-token">—</dd></div>
+        <div><dt>Status</dt><dd id="status-token">Verificando...</dd></div>
+      </dl>
+      <div class="acoes-token">
+        <button type="button" class="btn btn-primario" id="btn-renovar">Renovar token</button>
+        <button type="button" class="btn btn-secundario" id="btn-testar">Testar /auth/me novamente</button>
+      </div>
+      <p class="dica">O botão <strong>Renovar token</strong> chama <code>POST /auth/refresh</code> com o <code>refreshToken</code> e gera um novo <code>accessToken</code> sem pedir a senha de novo.</p>
+    </section>
+
+    <section class="painel">
+      <h2>Resposta da API (<code>GET /auth/me</code>)</h2>
+      <pre id="resposta-api" class="resposta-api">Carregando...</pre>
+    </section>
+
+    <p class="dica">Para testar a proteção: copie o endereço desta página, saia com o botão <strong>Sair</strong> e tente abrir o endereço de novo — você será enviado de volta para o login.</p>
+  </main>
+
+  <footer class="rodape">
+    <p>Login com JWT &middot; HTML, CSS e JavaScript puros &middot; API pública DummyJSON</p>
+    <p>Projeto de portfólio de Rafael Carvalho &middot; <a href="https://github.com/rafadecarvalho9896-a11y">github.com/rafadecarvalho9896-a11y</a></p>
+  </footer>
+</body>
+</html>
